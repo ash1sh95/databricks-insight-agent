@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Stagefit | Spark worker estimator</title>
+    <meta
+      name="description"
+      content="Replay a Spark event log locally, compare 12 worker counts, and estimate the cost of your next trial. No sign-in or upload."
+    />
+    <meta property="og:title" content="Stagefit | How many Spark workers?" />
+    <meta
+      property="og:image"
+      content="https://ash1sh95.github.io/stagefit/preview.png"
+    />
     <link rel="icon" href="icon48.png" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="ui.mjs"></script>
@@ -44,17 +53,28 @@
           </p>
         </div>
         <div class="actions">
-          <button id="reset">Use sample</button
+          <button id="demo">▷ &nbsp; Guided demo</button
           ><button id="load">↑ &nbsp; Open event log</button
           ><input hidden type="file" id="file" />
         </div>
       </div>
+      <section id="tour" hidden>
+        <div aria-live="polite">
+          <small id="step"></small>
+          <h2 id="lesson"></h2>
+          <p id="context"></p>
+        </div>
+        <div class="actions">
+          <button id="exit">Exit</button><button id="next">Next →</button>
+        </div>
+      </section>
       <div id="error" role="alert"></div>
       <div class="layout">
         <aside>
           <div class="source">
             <span id="origin">Synthetic sample</span>
             <p id="meta"></p>
+            <button id="reset" hidden>Restore sample</button>
           </div>
           <h2>Assumptions</h2>
           <label for="slots">Task slots per worker</label
@@ -75,7 +95,8 @@
             step="any"
             value="1.20"
           />
-          <p>Example price. Enter your combined compute and platform rate.</p>
+          <button id="buildprice">Calculate from DBUs ↗</button>
+          <p>Example rate, not a live quote.</p>
           <label for="tolerance">Time allowance <b id="pct">10%</b></label
           ><input
             id="tolerance"
@@ -112,14 +133,25 @@
             </div>
             <div id="readout"></div>
             <div id="chart"></div>
-            <div class="axis">WORKERS</div>
+            <div class="axis">WORKERS · SELECT A BAR TO COMPARE</div>
             <div class="foot">
               <span id="why"></span><button id="csv">Export CSV ↓</button>
             </div>
           </div>
+          <div class="compare">
+            <label for="baseline">Compare with</label>
+            <select id="baseline"></select>
+            <span id="difference" aria-live="polite"></span>
+          </div>
         </section>
       </div>
       <p id="warning"></p>
+      <p id="confidence" hidden></p>
+      <details id="breakdown">
+        <summary>Which stage takes the most time?</summary>
+        <p id="bottleneck"></p>
+        <div id="stages"></div>
+      </details>
       <details>
         <summary>Compare all worker counts</summary>
         <table>
@@ -137,11 +169,12 @@
       <details id="method">
         <summary>How to use this estimate</summary>
         <p>
-          Open a single uncompressed Spark listener event log (JSON Lines, up to
-          32 MiB). For each stage and task index, Stagefit keeps the earliest
-          successful finish. It schedules the recorded durations in launch order
-          onto the next free task slot, then adds stage times. Each worker is
-          assumed to have the same number of usable task slots.
+          Open a single plain or gzip Spark listener event log (JSON Lines, up
+          to 32 MiB before and after decompression). For each stage and task
+          index, Stagefit keeps the earliest successful finish. It schedules the
+          recorded durations in launch order onto the next free task slot, then
+          adds stage times. Each worker is assumed to have the same number of
+          usable task slots.
         </p>
         <p>
           The highlighted option uses the fewest worker hours within your
@@ -165,8 +198,55 @@
         </p>
       </details>
       <footer>
-        Stagefit 0.1 · <a href="https://ash1sh95.github.io/">Ashish Arun ↗</a>
+        Stagefit 0.2 ·
+        <a href="https://ash1sh95.github.io/">Ashish Arun ↗</a> ·
+        <a
+          href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/benchmarks/stagefit"
+          >Local Spark benchmark ↗</a
+        >
       </footer>
     </main>
+    <dialog id="pricing" aria-labelledby="priceHeading">
+      <form id="priceForm">
+        <small>WORKER RATE</small>
+        <h2 id="priceHeading">Build an hourly price</h2>
+        <p>
+          Use your contract rates for one worker. Exclude the driver. These are
+          example inputs.
+        </p>
+        <label for="vm">Compute · USD / hour</label
+        ><input
+          id="vm"
+          type="number"
+          min="0"
+          step="any"
+          value="0.80"
+          required
+        />
+        <label for="units">Databricks units (DBU) / hour</label
+        ><input
+          id="units"
+          type="number"
+          min="0"
+          step="any"
+          value="2"
+          required
+        />
+        <label for="unitprice">USD / DBU</label
+        ><input
+          id="unitprice"
+          type="number"
+          min="0"
+          step="any"
+          value="0.20"
+          required
+        />
+        <p id="sum" aria-live="polite"></p>
+        <div class="actions">
+          <button id="cancel" type="button">Cancel</button
+          ><button id="apply">Apply rate</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

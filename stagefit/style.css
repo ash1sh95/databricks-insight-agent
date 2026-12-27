@@ -1,6 +1,58 @@
 * {
   box-sizing: border-box;
 }
+.touring .title,
+.touring #buildprice,
+.touring #csv,
+.touring #warning,
+.touring .axis,
+.touring #method,
+.touring footer,
+.touring nav a:first-child,
+.touring details:not(#breakdown),
+.touring:not(.final-step) #breakdown {
+  display: none;
+}
+.touring #tour {
+  margin-top: 20px;
+}
+.touring #context {
+  min-height: 44px;
+}
+.touring .foot {
+  margin-top: 14px;
+}
+.touring .compare select {
+  opacity: 1;
+}
+.final-step .panel,
+.final-step aside,
+.final-step .compare {
+  display: none;
+}
+.final-step .layout {
+  display: block;
+}
+.final-step #breakdown {
+  padding: 28px;
+}
+.final-step #stages > div {
+  margin-top: 18px;
+}
+@media (max-width: 830px) {
+  .touring aside {
+    display: none;
+  }
+  .touring #tour {
+    margin-top: 10px;
+  }
+  .touring #context {
+    min-height: 60px;
+  }
+  .final-step #breakdown {
+    padding: 12px;
+  }
+}
 body {
   margin: 0;
   background: #f5f6f1;
@@ -294,7 +346,167 @@ section {
 button:focus-visible {
   outline: 3px solid #dd7630;
 }
+[hidden] {
+  display: none !important;
+}
+#tour,
+.compare,
+#stages > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#tour {
+  background: #e4f4d9;
+  padding: 18px 24px;
+  border-radius: 14px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+#tour h2 {
+  margin-top: 3px;
+}
+#tour p {
+  margin: 3px 0;
+  max-width: 78ch;
+  color: #264637;
+}
+#demo,
+#buildprice {
+  color: #20664c;
+}
+#next,
+#apply {
+  background: #163f34;
+  color: white;
+  border-radius: 8px;
+  padding: 11px 18px;
+  white-space: nowrap;
+}
+#buildprice,
+#reset {
+  padding: 8px 0 0;
+  font-size: 13px;
+  text-align: left;
+}
+#sum {
+  padding: 14px;
+  background: #edf5e9;
+  color: #123f34;
+  margin: 16px 0;
+}
+dialog {
+  width: min(400px, 92%);
+  border: 0;
+  border-radius: 16px;
+  color: inherit;
+  padding: 24px;
+}
+dialog::backdrop {
+  background: #0e2a2388;
+}
+#chart button[aria-pressed="true"]:not(.best) i {
+  background: #568676;
+  border-color: #123f34;
+}
+#chart button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.compare {
+  font-size: 14px;
+  margin-top: 12px;
+  padding: 13px 17px;
+  border-radius: 12px;
+  background: #e5ede6;
+  flex-wrap: wrap;
+}
+.compare label {
+  margin: 0;
+}
+.compare select {
+  font: inherit;
+  color: inherit;
+  padding: 7px;
+  border: 1px solid #bccfc0;
+  border-radius: 6px;
+  background: white;
+}
+#difference {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+#stages > div {
+  display: grid;
+  grid-template-columns: 80px 1fr 160px;
+  font-size: 14px;
+  margin-top: 10px;
+}
+#stages meter {
+  width: 100%;
+  height: 21px;
+}
+#stages meter::-webkit-meter-optimum-value {
+  background: #25664f;
+}
+#confidence {
+  padding: 10px 0;
+}
+.hero > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 980px) {
+  #difference {
+    margin: 0;
+  }
+  #tour {
+    flex-wrap: wrap;
+  }
+  .title {
+    gap: 14px;
+  }
+}
 @media (max-width: 830px) {
+  .source {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  #buildprice {
+    grid-column: 2;
+    padding: 0;
+  }
+  #stages > div {
+    grid-template-columns: 54px 1fr 115px;
+    gap: 8px;
+    font-size: 12px;
+  }
+  #tour {
+    padding: 14px;
+  }
+  #tour .actions {
+    flex-direction: row;
+    width: 100%;
+  }
+  #tour p {
+    font-size: 14px;
+  }
+  .compare {
+    gap: 8px;
+  }
+  .title .actions {
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 4px;
+  }
+  .hero > div > div {
+    font-size: clamp(17px, 5vw, 23px);
+  }
   .layout {
     grid-template-columns: 1fr;
   }

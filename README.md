@@ -1,12 +1,32 @@
-# Databricks Insight Agent
+# Stagefit | Spark worker sizing
 
-## Stagefit | How many Spark workers should I try?
+How many workers would you try if a job could run a minute longer?
 
-[Open the estimator](https://ash1sh95.github.io/stagefit/) · [Download Chrome extension](https://ash1sh95.github.io/stagefit/Stagefit.zip) · [Source and assumptions](stagefit/README.md)
+[Guided demo](https://ash1sh95.github.io/stagefit/#demo) · [Open estimator](https://ash1sh95.github.io/stagefit/) · [Chrome extension](https://ash1sh95.github.io/stagefit/Stagefit.zip) · [Source](stagefit/README.md) · [Benchmark](benchmarks/stagefit/README.md)
 
 Replay task timings on your machine before spending money on a cluster experiment. Compare 12 worker counts, inspect the tradeoff between time and worker cost, and export a CSV. No Databricks login or model calls. The estimate is a starting point for a trial, not a production sizing guarantee.
 
-[![Stagefit running on synthetic Spark tasks](docs/stagefit.png)](https://ash1sh95.github.io/stagefit/)
+[![Stagefit guided demo: a synthetic workload at 48, 32 and 12 workers](docs/stagefit-tour.gif)](https://ash1sh95.github.io/stagefit/#demo)
+
+## What changes when time is flexible?
+
+The demo uses 316 synthetic tasks, four slots per worker and a fictional $1.20 per worker hour. The allowance is relative to the fastest tested alternative.
+
+| Allowed slowdown | Workers to try | Modeled task time | Worker cost |
+|---:|---:|---:|---:|
+| 0% | 48 | 4m 49s | $4.62 |
+| 10% | 32 | 5m 14s | $3.35 |
+| 30% | 12 | 6m 08s | $1.47 |
+
+Select any bar to change the comparison baseline. Enter your compute and DBU rates or use a combined price. Inspect stage timings before exporting the comparison.
+
+![Modeled cost compared across worker counts](docs/stagefit-cost.gif)
+
+## Where the estimate breaks
+
+Replay holds task durations fixed. In a [local PySpark experiment](benchmarks/stagefit/README.md), changing concurrency exposed large prediction errors. The app flags a shift from observed peak concurrency. Verify the next size with an actual run before changing a production cluster.
+
+[How the model works](stagefit/README.md) · [Privacy and support](stagefit/PRIVACY.md) · [Static preview](docs/stagefit.png)
 
 ## Workspace agent prototype
 

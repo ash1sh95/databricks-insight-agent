@@ -6,7 +6,9 @@ export function parse(text) {
   let failed = 0,
     repeats = 0,
     spill = 0,
-    total = 0;
+    total = 0,
+    applications = 0,
+    finished = false;
   for (const [i, line] of text.split(/\r?\n/).entries()) {
     if (!line.trim()) continue;
     let e;
@@ -19,6 +21,11 @@ export function parse(text) {
           ". Use an uncompressed Spark event log.",
       );
     }
+    if (e?.Event === "SparkListenerApplicationStart" && ++applications > 1)
+      throw Error(
+        "More than one Spark application found. Choose a single event log.",
+      );
+    if (e?.Event === "SparkListenerApplicationEnd") finished = true;
     if (e?.Event !== "SparkListenerTaskEnd") continue;
     if (e["Task End Reason"]?.Reason !== "Success") {
       failed++;
@@ -47,28 +54,43 @@ export function parse(text) {
   }
   if (!total) throw Error("No successful SparkListenerTaskEnd events found.");
   const intervals = [];
+  const edges = [];
   const groups = [...stages].map(([id, tasks]) => {
     const rows = [...tasks.values()].sort((a, b) => a.start - b.start);
     const end = rows.reduce((v, r) => Math.max(v, r.end), 0);
     intervals.push([rows[0].start, end]);
+    for (const task of rows)
+      if (task.end > task.start) edges.push([task.start, 1], [task.end, -1]);
     const times = rows.map((r) => (r.end - r.start) / 1000);
     const sorted = times.slice().sort((a, b) => a - b);
     return {
       id,
       times,
       max: sorted.at(-1),
-      median: sorted[Math.floor(sorted.length / 2)],
+      median:
+        (sorted[Math.floor((sorted.length - 1) / 2)] +
+          sorted[Math.floor(sorted.length / 2)]) /
+        2,
     };
   });
   if (!groups.some((g) => g.max > 0))
     throw Error("All tasks have zero duration.");
   intervals.sort((a, b) => a[0] - b[0]);
+  edges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  let live = 0,
+    peak = 0;
+  for (const [, d] of edges) {
+    live += d;
+    peak = Math.max(peak, live);
+  }
   return {
+    peak,
     groups,
     total,
     failed,
     repeats,
     spill,
+    partial: !finished || applications !== 1,
     overlap: intervals.some(
       ([start], i) => i > 0 && start < intervals[i - 1][1],
     ),
@@ -94,6 +116,39 @@ export function makespan(times, slots) {
     heap[i] = until;
   }
   return max;
+}
+
+export function hourly(compute, units, unitPrice) {
+  if (![compute, units, unitPrice].every((v) => Number.isFinite(v) && v >= 0))
+    throw Error("Use nonnegative prices and units.");
+  const total = compute + units * unitPrice;
+  if (total > 10000)
+    throw Error("Combined rate exceeds $10,000 per worker hour.");
+  return Number(total.toFixed(6));
+}
+
+export async function readLog(file, limit = 32 * 1024 * 1024) {
+  if (file.size > limit) throw Error("Choose a file no larger than 32 MiB.");
+  const bytes = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  if (bytes[0] !== 31 || bytes[1] !== 139) return file.text();
+  const reader = file
+    .stream()
+    .pipeThrough(new DecompressionStream("gzip"))
+    .getReader();
+  const decoder = new TextDecoder(),
+    chunks = [];
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > limit) {
+      await reader.cancel();
+      throw Error("Expanded event log exceeds the size limit.");
+    }
+    chunks.push(decoder.decode(value, { stream: true }));
+  }
+  return chunks.join("") + decoder.decode();
 }
 
 export function plan(trace, { slots, rate, tolerance }) {
@@ -124,7 +179,7 @@ export function plan(trace, { slots, rate, tolerance }) {
   const fastest = Math.min(...options.map((r) => r.seconds));
   const limit = fastest * (1 + tolerance / 100);
   const pick = options
-    .filter((r) => r.seconds <= limit)
+    .filter((r) => r.seconds <= limit + 1e-9)
     .sort((a, b) => a.hours - b.hours || a.workers - b.workers)[0];
   return { options, fastest, limit, pick };
 }

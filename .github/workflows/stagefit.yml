@@ -13,6 +13,10 @@ jobs:
         with:
           node-version: 22
       - run: node --test tests/stagefit.test.mjs
+      - name: Reproduce checked-in local Spark results
+        run: |
+          node benchmarks/stagefit/report.mjs > "$RUNNER_TEMP/replay.md"
+          grep '^|' benchmarks/stagefit/README.md | diff -u - "$RUNNER_TEMP/replay.md"
       - run: |
           cd stagefit
           zip -q ../Stagefit.zip manifest.json open.js index.html *.mjs *.css *.png

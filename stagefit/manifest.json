@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Stagefit | Spark worker estimator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Replay a local Spark event log and compare modeled task time and worker cost. No workspace access required.",
   "action": {
     "default_title": "Open Stagefit"

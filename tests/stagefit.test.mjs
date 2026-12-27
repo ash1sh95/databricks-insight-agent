@@ -1,9 +1,64 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parse, plan, makespan, sample } from "../stagefit/model.mjs";
+import {
+  parse,
+  plan,
+  makespan,
+  sample,
+  hourly,
+  readLog,
+} from "../stagefit/model.mjs";
+import { gzipSync } from "node:zlib";
 const input = sample(),
   trace = parse(input);
 const args = { slots: 4, rate: 1, tolerance: 10 };
+test("pricing", () => {
+  assert.equal(hourly(0.8, 2, 0.2), 1.2);
+  assert.equal(hourly(0, 0, 0), 0);
+  for (const x of [NaN, -1, Infinity, 11000])
+    assert.throws(() => hourly(0, 1, x));
+});
+test("plain and gzip logs yield the same task timings", async () => {
+  for (const data of [input, gzipSync(input)])
+    assert.deepEqual(parse(await readLog(new Blob([data]))), trace);
+});
+test("gzip expansion limit", async () => {
+  await assert.rejects(readLog(new Blob([gzipSync(input)]), 5000), /Expanded/);
+});
+test("compressed input limit", async () => {
+  await assert.rejects(readLog(new Blob([input]), 1), /larger/);
+});
+test("invalid gzip rejected", async () => {
+  await assert.rejects(readLog(new Blob([new Uint8Array([31, 139, 8])])));
+});
+test("reject joined applications", () => {
+  const start = JSON.stringify({ Event: "SparkListenerApplicationStart" });
+  assert.throws(() => parse([start, input, start].join("\n")), /More than one/);
+});
+test("peak concurrency excludes nonoverlapping tasks", () => {
+  const make = (i, a, b) =>
+    JSON.stringify({
+      Event: "SparkListenerTaskEnd",
+      "Task End Reason": { Reason: "Success" },
+      "Stage ID": 2,
+      "Task Info": { Index: i, "Launch Time": a, "Finish Time": b },
+    });
+  const r = parse([make(0, 0, 10), make(1, 10, 30)].join("\n"));
+  assert.equal(r.peak, 1);
+  assert.equal(r.groups[0].median, 0.015);
+  assert.equal(r.partial, true);
+});
+test("guided demo matches engine", () => {
+  for (const [tolerance, workers, price] of [
+    [0, 48, "4.62"],
+    [10, 32, "3.35"],
+    [30, 12, "1.47"],
+  ]) {
+    const p = plan(trace, { slots: 4, rate: 1.2, tolerance }).pick;
+    assert.equal(p.workers, workers);
+    assert.equal(p.cost.toFixed(2), price);
+  }
+});
 test("fixture", () => {
   assert.equal(trace.total, 316);
   assert.equal(trace.groups.length, 4);
