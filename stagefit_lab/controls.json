@@ -1,0 +1,1289 @@
+{
+  "broadcast": {
+    "spark": "4.0.1",
+    "parallelism": 2,
+    "settings": {
+      "adaptive.enabled": "true",
+      "shuffle.partitions": "8",
+      "autoBroadcastJoinThreshold": "10485760b"
+    },
+    "pairs_requested": 8,
+    "margin": 0.15,
+    "cap": 10000,
+    "warmups": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "daccd294a27044458d2da7b5f0c1ae46",
+          "ms": 4220.702655,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 112,
+            "executor_ms": 4263
+          }
+        },
+        "candidate": {
+          "group": "223a479b490f44e491521e7a3c008ab4",
+          "ms": 994.447343,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1034
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "b4606c9ad6a044c88c563fe9164ecbc2",
+          "ms": 627.152903,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 47,
+            "executor_ms": 323
+          }
+        },
+        "baseline": {
+          "group": "a3eb3287302346eaba0ecf1f3467e3ae",
+          "ms": 1277.016952,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1619
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "cf8178b0f8db4561adb10ef26087987f",
+          "ms": 1060.22832,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 16,
+            "executor_ms": 1520
+          }
+        },
+        "candidate": {
+          "group": "c957bc57339f4f63a62fc3b22d67f605",
+          "ms": 334.536035,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 220
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "5046bccb9719454eaa472a3f7fbfac70",
+          "ms": 385.342469,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 200
+          }
+        },
+        "baseline": {
+          "group": "d476fd58fd84485184dbf149c8e42bc7",
+          "ms": 865.045864,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1292
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "e2d6f13eeff34c7988085a226e295db3",
+          "ms": 1115.055108,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1568
+          }
+        },
+        "candidate": {
+          "group": "825c3c0d66824b5a974e53f56ea27f99",
+          "ms": 406.437291,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 18,
+            "executor_ms": 181
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "be36c56f982e442595ac9dfb93742cba",
+          "ms": 373.919934,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 200
+          }
+        },
+        "baseline": {
+          "group": "fd0e595c2761443a94d574beb02e40c2",
+          "ms": 948.402146,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1360
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "826f9060f4da45bba925247528d34056",
+          "ms": 839.196069,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1267
+          }
+        },
+        "candidate": {
+          "group": "96d5b4d6e7d541b68b8e70d621575a9d",
+          "ms": 233.566919,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 134
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "c932e66793d24c59a1b931cf87b3c4aa",
+          "ms": 331.911627,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 147
+          }
+        },
+        "baseline": {
+          "group": "bf06c9430a134cde8075b851aa577a94",
+          "ms": 910.045906,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1316
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "497ef8c4d9e74dfebdd8d6738d18e184",
+          "ms": 857.204237,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 42,
+            "executor_ms": 1328
+          }
+        },
+        "candidate": {
+          "group": "17f261b5772940a9987372b71a89afa4",
+          "ms": 378.103049,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 238
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "6bd114278391481281a58db1f6453472",
+          "ms": 257.660877,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 151
+          }
+        },
+        "baseline": {
+          "group": "b43d8a6174f240cc870b13aa1c0b9e6e",
+          "ms": 1319.8184,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 182,
+            "executor_ms": 2114
+          }
+        }
+      }
+    ],
+    "verdict": "faster",
+    "median_gain": 0.635390306196465,
+    "min_gain": 0.5545409959904739,
+    "max_gain": 0.8047755077516725
+  },
+  "reverse": {
+    "spark": "4.0.1",
+    "parallelism": 2,
+    "settings": {
+      "adaptive.enabled": "true",
+      "shuffle.partitions": "8",
+      "autoBroadcastJoinThreshold": "10485760b"
+    },
+    "pairs_requested": 8,
+    "margin": 0.15,
+    "cap": 10000,
+    "warmups": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "96b39f02585440729172d20a94182d58",
+          "ms": 224.589067,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 164
+          }
+        },
+        "candidate": {
+          "group": "ec10b498d37e4a0d943dde6309b31736",
+          "ms": 1006.60809,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 20,
+            "executor_ms": 1531
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "2d1b56be6e984536be2e419a73f3c9ba",
+          "ms": 818.830807,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1283
+          }
+        },
+        "baseline": {
+          "group": "cb477c210ca145afbba4d259fb89504e",
+          "ms": 359.626994,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 24,
+            "executor_ms": 265
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "6bd6f6a9acfc4dbeabb22903b2d909a5",
+          "ms": 229.437097,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 155
+          }
+        },
+        "candidate": {
+          "group": "662dc8ba6d16440099dda658c8250e45",
+          "ms": 943.82451,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1609
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "929b2f07f55c43e689381a462d562116",
+          "ms": 815.083024,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 24,
+            "executor_ms": 1273
+          }
+        },
+        "baseline": {
+          "group": "3febc37a90274c67bbb4b1520d87d535",
+          "ms": 195.067203,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 134
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "12aa5d2304884316b8f89a5104469431",
+          "ms": 227.307535,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 138
+          }
+        },
+        "candidate": {
+          "group": "8421178c196743a78ca8269f4b71a152",
+          "ms": 888.579823,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 78,
+            "executor_ms": 1476
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "62c3e86c00d648d2b648d828d88891cb",
+          "ms": 895.306741,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1428
+          }
+        },
+        "baseline": {
+          "group": "07190780214c44dfb6539ec4dd0b911a",
+          "ms": 218.182575,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 118
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "0a58140e1cb74ad9b1c7ce51301c7382",
+          "ms": 202.934103,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 127
+          }
+        },
+        "candidate": {
+          "group": "e9a349b100884ebc8d5e4bb35a8d4a2e",
+          "ms": 850.341852,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1351
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "bb6b28e369184252a043b383e8db3c1b",
+          "ms": 1057.581143,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 42,
+            "executor_ms": 1684
+          }
+        },
+        "baseline": {
+          "group": "2381d0cc668b49fcb5ce5b48804de0f2",
+          "ms": 206.384505,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 146
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "99266e6c63ff40ffb1358c81800cf3c9",
+          "ms": 204.188685,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 148
+          }
+        },
+        "candidate": {
+          "group": "661794c5235b44dd96111ba301d5eaae",
+          "ms": 916.795959,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 34,
+            "executor_ms": 1441
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "2a9660846db3405499f6f27cff1b3798",
+          "ms": 807.326998,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 1310
+          }
+        },
+        "baseline": {
+          "group": "1b9b368a7acf406ab4a052f47274f41b",
+          "ms": 301.390698,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 36,
+            "executor_ms": 256
+          }
+        }
+      }
+    ],
+    "verdict": "regression",
+    "median_gain": -3.1460627552972844,
+    "min_gain": -4.124324343050851,
+    "max_gain": -1.678672578010354
+  },
+  "unchanged": {
+    "spark": "4.0.1",
+    "parallelism": 2,
+    "settings": {
+      "adaptive.enabled": "true",
+      "shuffle.partitions": "8",
+      "autoBroadcastJoinThreshold": "10485760b"
+    },
+    "pairs_requested": 8,
+    "margin": 0.15,
+    "cap": 10000,
+    "warmups": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "a8b2daed1c0844d2ba30f372a608aca8",
+          "ms": 188.620447,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 139
+          }
+        },
+        "candidate": {
+          "group": "52a061629efd4c219b141209f0ed0f78",
+          "ms": 156.106866,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 115
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "2050b765f6774814a126e0ea48598b88",
+          "ms": 179.823431,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 122
+          }
+        },
+        "baseline": {
+          "group": "9fba06ab30a94a6787facaecd96e9741",
+          "ms": 159.717584,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 123
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "6acd9960fd584e25aac0dc1795dd0428",
+          "ms": 219.323512,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 137
+          }
+        },
+        "candidate": {
+          "group": "39eb1b4213974711a8d5f6712f90bba1",
+          "ms": 182.933549,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 154
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "bad29c6b212845f7a71fbaed57d30e44",
+          "ms": 138.819457,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 102
+          }
+        },
+        "baseline": {
+          "group": "3a9a2f2d2a0746eea3e268ceb19701b5",
+          "ms": 177.138701,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 120
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "8e3d9144fc374e93a57ed4c6e882365e",
+          "ms": 198.098162,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 167
+          }
+        },
+        "candidate": {
+          "group": "8b3b89d9bf9d4531a1cacddb9e2ea1a4",
+          "ms": 284.475941,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 38,
+            "executor_ms": 240
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "8d9cb2af92f54420af8e89d734779039",
+          "ms": 178.82333,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 101
+          }
+        },
+        "baseline": {
+          "group": "35a87269345e48a7ad17f7d3a9b0cd00",
+          "ms": 175.176941,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 149
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "317ef7b659ab47e68271cc1da5a8f6c5",
+          "ms": 237.938019,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 209
+          }
+        },
+        "candidate": {
+          "group": "852b50846fef49959fcc51d105de69a6",
+          "ms": 163.015037,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 111
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "3f452edf9bcb43f0b777775b01027c1c",
+          "ms": 198.446356,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 34,
+            "executor_ms": 155
+          }
+        },
+        "baseline": {
+          "group": "863cc596b4bc4ac0b0fd97430af483dc",
+          "ms": 145.617166,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 96
+          }
+        }
+      },
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "b1bea7c42ee140698fe4a54ab3a7d5e5",
+          "ms": 167.070261,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 124
+          }
+        },
+        "candidate": {
+          "group": "7db9ca6053884aab84460889414502b8",
+          "ms": 291.211044,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 10,
+            "executor_ms": 216
+          }
+        }
+      },
+      {
+        "first": "candidate",
+        "candidate": {
+          "group": "8e419ff71d71463a9a5d561d37fd2c88",
+          "ms": 159.720677,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 104
+          }
+        },
+        "baseline": {
+          "group": "c63ef87f9e454f5eb8569d4796da8088",
+          "ms": 173.429173,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 128
+          }
+        }
+      }
+    ],
+    "verdict": "inconclusive",
+    "median_gain": 0.029114154856753116,
+    "min_gain": -0.7430453646086064,
+    "max_gain": 0.3148844489623156
+  },
+  "wrong": {
+    "spark": "4.0.1",
+    "parallelism": 2,
+    "settings": {
+      "adaptive.enabled": "true",
+      "shuffle.partitions": "8",
+      "autoBroadcastJoinThreshold": "10485760b"
+    },
+    "pairs_requested": 8,
+    "margin": 0.15,
+    "cap": 10000,
+    "warmups": [
+      {
+        "first": "baseline",
+        "baseline": {
+          "group": "60b95a8703564a61945316767f700452",
+          "ms": 779.302386,
+          "rows": 32,
+          "joins": [
+            "SortMergeJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 14,
+            "shuffle_read_bytes": 23830426,
+            "shuffle_write_bytes": 23830426,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 20,
+            "executor_ms": 1271
+          }
+        },
+        "candidate": {
+          "group": "237690bf7e3b4a2b89afb39ac27b0df1",
+          "ms": 242.878458,
+          "rows": 32,
+          "joins": [
+            "BroadcastHashJoin"
+          ],
+          "aqe_final": true,
+          "tasks": {
+            "attempts": 11,
+            "shuffle_read_bytes": 6009,
+            "shuffle_write_bytes": 6009,
+            "disk_spill_bytes": 0,
+            "memory_spill_bytes": 0,
+            "gc_ms": 0,
+            "executor_ms": 154
+          }
+        }
+      }
+    ],
+    "runs": [],
+    "verdict": "mismatch",
+    "reason": "row_multiset",
+    "side": "candidate"
+  }
+}

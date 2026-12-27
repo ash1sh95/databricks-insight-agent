@@ -8,6 +8,10 @@ Replay task timings on your machine before spending money on a cluster experimen
 
 [![Stagefit guided demo: a synthetic workload at 48, 32 and 12 workers](docs/stagefit-tour.gif)](https://ash1sh95.github.io/stagefit/#demo)
 
+## Did a SQL rewrite actually help?
+
+[Stagefit Lab](stagefit_lab/README.md) runs two queries against the same Spark session. It checks schema and duplicate counts before evaluating paired timings. Use it for small aggregate results, not writes or full-table comparisons. The [recorded experiment](stagefit_lab/controls.json) includes the reverse change, a no-op and an incorrect rewrite.
+
 ## What changes when time is flexible?
 
 The demo uses 316 synthetic tasks, four slots per worker and a fictional $1.20 per worker hour. The allowance is relative to the fastest tested alternative.
