@@ -4,7 +4,7 @@
 
 [Open the estimator](https://ash1sh95.github.io/stagefit/) · [Download Chrome extension](https://ash1sh95.github.io/stagefit/Stagefit.zip) · [Source and assumptions](stagefit/README.md)
 
-Replay task timings on your machine before spending money on a cluster experiment. Compare 13 worker counts, inspect the tradeoff between time and worker cost, and export a CSV. No Databricks login or model calls. The estimate is a starting point for a trial, not a production sizing guarantee.
+Replay task timings on your machine before spending money on a cluster experiment. Compare 12 worker counts, inspect the tradeoff between time and worker cost, and export a CSV. No Databricks login or model calls. The estimate is a starting point for a trial, not a production sizing guarantee.
 
 [![Stagefit running on synthetic Spark tasks](docs/stagefit.png)](https://ash1sh95.github.io/stagefit/)
 
