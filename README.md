@@ -1,4 +1,14 @@
-# Databricks Enterprise Insight Agent
+# Databricks Insight Agent
+
+## Stagefit | How many Spark workers should I try?
+
+[Open the estimator](https://ash1sh95.github.io/stagefit/) · [Download Chrome extension](https://ash1sh95.github.io/stagefit/Stagefit.zip) · [Source and assumptions](stagefit/README.md)
+
+Replay task timings on your machine before spending money on a cluster experiment. Compare 13 worker counts, inspect the tradeoff between time and worker cost, and export a CSV. No Databricks login or model calls. The estimate is a starting point for a trial, not a production sizing guarantee.
+
+[![Stagefit running on synthetic Spark tasks](docs/stagefit.png)](https://ash1sh95.github.io/stagefit/)
+
+## Workspace agent prototype
 
 [![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Databricks](https://img.shields.io/badge/Databricks-14.0+-red.svg)](https://databricks.com/)
@@ -6,7 +16,7 @@
 [![MLflow](https://img.shields.io/badge/MLflow-2.10+-orange.svg)](https://mlflow.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A production-grade multi-agent system for real-time monitoring and analysis of Databricks system tables, providing actionable insights on operational activities with specialized focus on networking and cybersecurity aspects.
+The separate Python prototype below explores monitoring and analysis of Databricks system tables. The Stagefit test results cover the local sizing tool only, not the workspace prototype.
 
 ## 🚀 Features
 
@@ -14,7 +24,7 @@ A production-grade multi-agent system for real-time monitoring and analysis of D
 - **DSPy Integration**: Advanced prompt optimization for LLM-based analysis
 - **MLflow Tracking**: Comprehensive experiment tracking and model versioning
 - **Real-time Monitoring**: Continuous analysis of Databricks system tables
-- **Enterprise Security**: SOC 2 compliant with audit trails and access controls
+- **Auditability**: Demonstration patterns for logging and access controls; no compliance certification is claimed.
 - **Scalable Deployment**: Optimized for Databricks Jobs and Workflows
 - **Evaluation Framework**: Built-in scoring and performance metrics
 

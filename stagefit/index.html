@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stagefit | Spark worker estimator</title>
+    <link rel="icon" href="icon48.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="ui.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong
+          ><img
+            src="icon48.png"
+            alt=""
+            width="32"
+            height="32"
+          />Stagefit</strong
+        >
+        <nav>
+          <a href="#method">Method</a
+          ><a
+            href="https://github.com/ash1sh95/databricks-insight-agent/tree/main/stagefit"
+            >GitHub ↗</a
+          ><a
+            id="install"
+            href="https://ash1sh95.github.io/stagefit/Stagefit.zip"
+            download
+            >Chrome extension ↓</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="title">
+        <div>
+          <small>SPARK / CAPACITY PLANNING</small>
+          <h1>How many workers?</h1>
+          <p>
+            Replay task timings to compare cluster sizes. Your log stays in this
+            tab.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="reset">Use sample</button
+          ><button id="load">↑ &nbsp; Open event log</button
+          ><input hidden type="file" id="file" />
+        </div>
+      </div>
+      <div id="error" role="alert"></div>
+      <div class="layout">
+        <aside>
+          <div class="source">
+            <span id="origin">Synthetic sample</span>
+            <p id="meta"></p>
+          </div>
+          <h2>Assumptions</h2>
+          <label for="slots">Task slots per worker</label
+          ><input
+            type="number"
+            id="slots"
+            min="1"
+            max="128"
+            step="1"
+            value="4"
+          />
+          <label for="rate">Worker price · USD / hour</label
+          ><input
+            type="number"
+            id="rate"
+            min="0"
+            max="10000"
+            step="any"
+            value="1.20"
+          />
+          <p>Example price. Enter your combined compute and platform rate.</p>
+          <label for="tolerance">Time allowance <b id="pct">10%</b></label
+          ><input
+            id="tolerance"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value="10"
+          />
+          <p>How much slower than the fastest tested option can the job run?</p>
+        </aside>
+        <section id="result">
+          <div class="hero" aria-live="polite">
+            <div>
+              <small>TRY FIRST</small>
+              <div id="pick"></div>
+            </div>
+            <div>
+              <small>TASK TIME</small>
+              <div id="time"></div>
+            </div>
+            <div>
+              <small>WORKER COST</small>
+              <div id="cost"></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panelhead">
+              <h2>Scaling curve</h2>
+              <div class="toggle">
+                <button aria-pressed="true" id="duration">Time</button
+                ><button aria-pressed="false" id="money">Cost</button>
+              </div>
+            </div>
+            <div id="readout"></div>
+            <div id="chart"></div>
+            <div class="axis">WORKERS</div>
+            <div class="foot">
+              <span id="why"></span><button id="csv">Export CSV ↓</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p id="warning"></p>
+      <details>
+        <summary>Compare all worker counts</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Workers</th>
+              <th>Task time</th>
+              <th>Worker hours</th>
+              <th>Worker cost</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </details>
+      <details id="method">
+        <summary>How to use this estimate</summary>
+        <p>
+          Open a single uncompressed Spark listener event log (JSON Lines, up to
+          32 MiB). For each stage and task index, Stagefit keeps the earliest
+          successful finish. It schedules the recorded durations in launch order
+          onto the next free task slot, then adds stage times. Each worker is
+          assumed to have the same number of usable task slots.
+        </p>
+        <p>
+          The highlighted option uses the fewest worker hours within your
+          allowance of the fastest tested time. A tie favors fewer workers.
+          Costs exclude the driver, startup, idle intervals, billing minimums,
+          retries and autoscaling. Worker price is your assumption, not a live
+          quote.
+        </p>
+        <p>
+          This models task time, not end-to-end runtime or memory fit. Task
+          durations may change when hardware, caching, partitioning, I/O or
+          shuffle contention changes. Overlapping stages are modeled serially.
+          Validate the estimate on a representative run and check memory and
+          spill before changing a cluster.
+        </p>
+        <p>
+          Chrome: download and unzip the extension. On chrome://extensions,
+          enable Developer mode, choose Load unpacked and select the folder
+          containing manifest.json. Pin the extension and select its icon to
+          open this tool.
+        </p>
+      </details>
+      <footer>
+        Stagefit 0.1 · <a href="https://ash1sh95.github.io/">Ashish Arun ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
